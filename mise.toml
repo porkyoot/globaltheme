@@ -1,0 +1,36 @@
+[tools]
+uv = "0.13.15"
+lefthook = "2.2.2"
+shellcheck = "0.11.0"
+shfmt = "3.14.1"
+gitleaks = "8.30.1"
+typos = "1.51.1"
+"github:aptitek/garde-fou" = "0.5.2"
+
+[tasks.lint]
+description = "Run all static quality gates (ruff, xenon, pylint, vulture, deptry, mypy, bandit, shellcheck, shfmt, typos, gitleaks)"
+run = [
+  "uv run ruff check src tests bin",
+  "uv run ruff format --check src tests bin",
+  "uv run xenon --no-assert --max-absolute B --max-modules A --max-average A src tests bin",
+  "uv run pylint src/globaltheme tests",
+  "uv run vulture",
+  "uv run deptry src",
+  "uv run mypy src tests",
+  "uv run bandit -c pyproject.toml -q -r src bin",
+  "shellcheck etc/boot/hooks/post.d/50-globaltheme-limine",
+  "shfmt -d etc/boot/hooks/post.d/50-globaltheme-limine",
+  "typos",
+  "gitleaks detect --no-git --no-banner --redact",
+]
+
+[tasks.test]
+description = "Run pytest test suite with >=90% branch coverage enforcement"
+run = "uv run pytest"
+
+[tasks.hooks]
+description = "Install and run lefthook pre-commit quality gates"
+run = [
+  "lefthook install",
+  "lefthook run pre-commit",
+]

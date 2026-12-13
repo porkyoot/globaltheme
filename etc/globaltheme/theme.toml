@@ -1,0 +1,244 @@
+# =============================================================================
+# globaltheme — Material Design 3 Expressive Single Source of Truth
+# =============================================================================
+# Run `globaltheme sync` after editing to propagate tokens across all systems.
+
+[profile]
+name = "solarized"  # Theme name created in each tool (never overwrites defaults)
+mode = "dark"  # "dark" | "light" | "auto"
+
+[scheme]
+source = "preset"  # "preset" | "dynamic" (from wallpaper) | "seed"
+preset = "solarized"  # catppuccin, gruvbox, rosepine, dracula, nord, tokyonight, everforest, solarized, caelestia
+flavour = "default"  # Preset flavour (e.g. mocha, macchiato, frappe, latte, default, hard)
+variant = "expressive"  # M3 variant: expressive, tonalspot, vibrant, fidelity, content, neutral, monochrome, rainbow, fruitsalad
+seed_color = "d33682"  # Hex seed color when source = "seed"
+contrast_level = 0.0  # -1.0 to 1.0 (0.0 standard, 0.5 medium, 1.0 high)
+
+[wallpaper]
+path = "/home/etoile/.local/share/wallpapers/solarized-md3.png"
+style = "stretched"  # "stretched" | "centered" | "tiled"
+smart_mode = false
+
+[cursor]
+theme = "Posys-Cursors-Improved-Black"
+size = 32
+
+[icons]
+theme_dark = "Papirus-Dark"
+theme_light = "Papirus-Light"
+sync_papirus_folders = true
+avatar_shape = 19  # M3 Expressive polygon shape index for Astra Airlock
+avatar_shape_name = "Cookie 9-Sided"
+
+# -----------------------------------------------------------------------------
+# M3 Expressive Typography & Type Scale Tokens (md.sys.typescale.*)
+# -----------------------------------------------------------------------------
+[typography]
+scale = 1.0
+text_scaling_factor = 1.0
+brand_family = "Recursive Sans Casual Static"
+plain_family = "Recursive Sans Linear Static"
+ui_family = "Recursive Sans Linear Static"
+mono_family = "RecMonoLinear Nerd Font"
+icon_family = "Material Symbols Rounded"
+clock_family = "Recursive Sans Casual Static"
+workspaces_family = "Recursive Sans Casual Static"
+console_font = "lat0-16"  # /etc/vconsole.conf TTY font
+console_scale = 100
+ui_size_pt = 11
+mono_size_pt = 11
+terminal_size_pt = 12
+launcher_size_pt = 15
+small = 11
+smaller = 12
+normal = 13
+larger = 15
+large = 18
+extra_large = 28
+display_large = 57
+display_medium = 45
+display_small = 36
+headline_large = 32
+headline_medium = 28
+headline_small = 24
+title_large = 22
+title_medium = 16
+title_small = 14
+body_large = 16
+body_medium = 14
+body_small = 12
+label_large = 14
+label_medium = 12
+label_small = 11
+
+[typography.axes]
+wght = 400
+wdth = 100
+grad = 0
+rond = 100
+opsz = 14
+
+# -----------------------------------------------------------------------------
+# M3 Expressive Shape & Corner Rounding Tokens (md.sys.shape.corner.*)
+# -----------------------------------------------------------------------------
+[shape]
+scale = 1.0
+none = 0
+extra_small = 4
+small = 8
+medium = 12
+large = 16
+large_increased = 20
+extra_large = 28
+extra_large_increased = 32
+extra_extra_large = 48
+full = 9999
+window_rounding = 15
+window_rounding_power = 2
+
+# -----------------------------------------------------------------------------
+# M3 Expressive Spatial Spacing & Padding Tokens
+# -----------------------------------------------------------------------------
+[spacing]
+scale = 1.0
+extra_small = 4
+small = 8
+medium = 12
+large = 16
+large_increased = 24
+extra_large = 32
+extra_large_increased = 40
+extra_extra_large = 56
+window_gaps_in = 5
+window_gaps_out = 10
+single_window_gaps_out = 20
+workspace_gaps = 20
+border_width = 1
+
+[padding]
+scale = 1.0
+extra_small = 4
+small = 8
+medium = 12
+large = 16
+large_increased = 20
+extra_large = 28
+extra_large_increased = 32
+extra_extra_large = 48
+terminal_padding = 16
+
+# -----------------------------------------------------------------------------
+# M3 Expressive Elevation, Transparency, Blur & Shadow Tokens (md.sys.elevation.*)
+# -----------------------------------------------------------------------------
+[elevation]
+level0 = 0
+level1 = 1
+level2 = 3
+level3 = 6
+level4 = 8
+level5 = 12
+transparency_enabled = true
+transparency_base = 0.85
+transparency_layers = 0.4
+window_opacity = 0.95
+terminal_opacity = 0.88
+blur_enabled = true
+blur_size = 8
+blur_passes = 2
+blur_popups = true
+blur_input_methods = true
+blur_special_ws = false
+blur_xray = false
+shadow_enabled = true
+shadow_range = 15
+shadow_render_power = 4
+
+# -----------------------------------------------------------------------------
+# M3 Expressive Motion & Physics Tokens (md.sys.motion.*)
+# -----------------------------------------------------------------------------
+[motion]
+deform_scale = 1.0
+
+[motion.curves]
+emphasized = [0.05, 0.0, 0.133, 0.06, 0.166, 0.4, 0.208, 0.82, 0.25, 1.0, 1.0, 1.0]
+emphasized_accel = [0.3, 0.0, 0.8, 0.15]
+emphasized_decel = [0.05, 0.7, 0.1, 1.0]
+standard = [0.2, 0.0, 0.0, 1.0]
+standard_accel = [0.3, 0.0, 1.0, 1.0]
+standard_decel = [0.0, 0.0, 0.0, 1.0]
+expressive_fast_spatial = [0.42, 1.67, 0.21, 0.9]
+expressive_default_spatial = [0.38, 1.21, 0.22, 1.0]
+expressive_slow_spatial = [0.39, 1.29, 0.35, 0.98]
+expressive_fast_effects = [0.31, 0.94, 0.34, 1.0]
+expressive_default_effects = [0.34, 0.8, 0.34, 1.0]
+expressive_slow_effects = [0.34, 0.88, 0.34, 1.0]
+
+[motion.durations]
+scale = 1.0
+small = 200
+normal = 400
+large = 600
+extra_large = 1000
+expressive_fast_spatial = 350
+expressive_default_spatial = 500
+expressive_slow_spatial = 650
+expressive_fast_effects = 150
+expressive_default_effects = 200
+expressive_slow_effects = 300
+
+[targets]
+enabled = ["caelestia", "hyprland", "gtk", "thunar", "qt", "kitty", "equibop", "wayvr", "fuzzel", "btop", "zed", "micro", "cava", "htop", "nvtop", "spicetify", "prismlauncher", "materialgram", "astra_airlock", "limine", "tty"]
+disabled = ["zen"]
+
+[colors.overrides]
+background = "002b36"
+onBackground = "fdf6e3"
+surface = "002b36"
+surfaceDim = "001e26"
+surfaceBright = "0d4250"
+surfaceContainerLowest = "001b22"
+surfaceContainerLow = "05323e"
+surfaceContainer = "073642"
+surfaceContainerHigh = "0b404e"
+surfaceContainerHighest = "114b5a"
+onSurface = "fdf6e3"
+surfaceVariant = "094552"
+onSurfaceVariant = "93a1a1"
+outline = "586e75"
+outlineVariant = "164e5c"
+surfaceTint = "d33682"
+primary_paletteKeyColor = "d33682"
+secondary_paletteKeyColor = "268bd2"
+tertiary_paletteKeyColor = "859900"
+primary = "d33682"
+onPrimary = "fdf6e3"
+primaryContainer = "52193b"
+onPrimaryContainer = "ffd8e8"
+inversePrimary = "b02b6c"
+primaryFixed = "d33682"
+primaryFixedDim = "b02b6c"
+onPrimaryFixed = "fdf6e3"
+onPrimaryFixedVariant = "52193b"
+secondary = "268bd2"
+onSecondary = "fdf6e3"
+secondaryContainer = "0d4663"
+onSecondaryContainer = "cfe8fa"
+secondaryFixed = "268bd2"
+secondaryFixedDim = "2075b2"
+onSecondaryFixed = "002b36"
+onSecondaryFixedVariant = "0d4663"
+tertiary = "859900"
+onTertiary = "002b36"
+tertiaryContainer = "354205"
+onTertiaryContainer = "e2f0a8"
+tertiaryFixed = "859900"
+tertiaryFixedDim = "6d7d00"
+onTertiaryFixed = "002b36"
+onTertiaryFixedVariant = "354205"
+error = "dc322f"
+onError = "fdf6e3"
+errorContainer = "52181b"
+onErrorContainer = "ffd9d6"
+
+

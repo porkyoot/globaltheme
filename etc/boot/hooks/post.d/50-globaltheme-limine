@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# /etc/boot/hooks/post.d/50-globaltheme-limine
+# Ensures the active globaltheme Limine theme block in /boot/limine.conf is preserved
+# across kernel upgrades and snapshot syncs BEFORE 90-limine-enroll-config runs.
+
+set -euo pipefail
+
+LIMINE_CONF="/boot/limine.conf"
+GLOBAL_CONF="/etc/globaltheme/theme.toml"
+
+if [[ ! -f "$LIMINE_CONF" ]]; then
+	exit 0
+fi
+
+# Extract theme name from /etc/globaltheme/theme.toml (defaults to "globaltheme")
+THEME_NAME="globaltheme"
+if [[ -f "$GLOBAL_CONF" ]]; then
+	parsed=$(grep -E '^\s*name\s*=\s*"[a-zA-Z0-9_-]+"' "$GLOBAL_CONF" | head -n1 | sed -E 's/.*"([a-zA-Z0-9_-]+)".*/\1/' || true)
+	if [[ -n "$parsed" ]]; then
+		THEME_NAME="$parsed"
+	fi
+fi
+
+THEME_BLOCK_FILE="/boot/themes/${THEME_NAME}/limine-theme.conf"
+if [[ ! -f "$THEME_BLOCK_FILE" ]]; then
+	exit 0
+fi
+
+python3 - "$LIMINE_CONF" "$THEME_BLOCK_FILE" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+limine_conf = Path(sys.argv[1])
+block_file = Path(sys.argv[2])
+
+raw = limine_conf.read_text(encoding="utf-8")
+block = block_file.read_text(encoding="utf-8").strip()
+
+pattern = re.compile(r"### BEGIN GLOBALTHEME ###.*?### END GLOBALTHEME ###\n?", re.DOTALL)
+if pattern.search(raw):
+    updated = pattern.sub(block + "\n", raw, count=1)
+else:
+    updated = block + "\n\n" + raw
+
+if updated != raw:
+    limine_conf.write_text(updated, encoding="utf-8")
+PY

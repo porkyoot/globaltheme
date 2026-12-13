@@ -1,0 +1,52 @@
+---
+pre-commit:
+  parallel: true
+  jobs:
+    - name: ruff-check
+      run: uv run ruff check src tests bin
+
+    - name: ruff-format
+      run: uv run ruff format --check src tests bin
+
+    - name: cyclomatic-complexity
+      run: >-
+        uv run xenon --no-assert --max-absolute B
+        --max-modules A --max-average A src tests bin
+
+    - name: file-length-and-duplication
+      run: uv run pylint src/globaltheme tests
+
+    - name: unused-code
+      run: uv run vulture
+
+    - name: dependency-hygiene
+      run: uv run deptry src
+
+    - name: typecheck
+      run: uv run mypy src tests
+
+    - name: security-ast
+      run: uv run bandit -c pyproject.toml -q -r src bin
+
+    - name: test-coverage
+      run: uv run pytest
+
+    - name: shellcheck
+      run: shellcheck etc/boot/hooks/post.d/50-globaltheme-limine
+
+    - name: shfmt
+      run: shfmt -d etc/boot/hooks/post.d/50-globaltheme-limine
+
+    - name: garde-check
+      run: mise exec -- garde check
+
+    - name: typos
+      run: typos
+
+    - name: gitleaks
+      run: gitleaks detect --no-git --no-banner --redact
+
+commit-msg:
+  jobs:
+    - name: conventional-commit
+      run: mise exec -- garde commit-msg {1}

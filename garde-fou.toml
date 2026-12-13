@@ -1,0 +1,49 @@
+# Garde-fou configuration
+schema_version = 1
+
+[project]
+name = "globaltheme"
+archetype = "software"
+languages = ["python", "shell", "yaml", "css", "xml", "toml", "markdown"]
+features = ["git-hooks", "ci-github", "task-runner", "ui", "tdd"]
+frameworks = []
+
+[limits]
+max_file_lines = 250
+max_function_lines = 50
+max_parameters = 4
+max_cyclomatic_complexity = 10
+max_cognitive_complexity = 10
+max_nesting_depth = 4
+max_imports_per_file = 15
+max_methods_per_type = 10
+min_clone_lines = 15
+min_clone_nodes = 40
+
+[integrity]
+require_lock = true
+
+[agents]
+sync_policy = "auto"
+remote_skills = true
+
+# [mutation] — enforced via `task mutate` / `garde check --mutants reports/mutation/mutmut.json`
+# min_mutation_score = 100
+# report_path = "reports/mutation/mutmut.json"
+
+[tools.python]
+ruff = "auto"
+mypy = "auto"
+pyright = "off"
+
+[scanners]
+secrets = "auto"
+vulns = "auto"
+
+[paths]
+ignore_paths = []
+entrypoints = []
+
+[cache]
+enabled = true
+directory = ".garde-fou-cache"

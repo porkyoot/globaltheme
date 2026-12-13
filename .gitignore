@@ -1,0 +1,63 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Test & coverage artifacts
+.coverage
+.coverage.*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Arch Linux makepkg build artifacts
+pkg/
+*.pkg.tar*
+*.log
+
+# >>> garde-fou managed >>>
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Garde-fou & Coverage
+.garde-fou-cache/
+lcov.info
+coverage/
+*.profraw
+*.profdata
+mutants.out*/
+reports/mutation/
+.stryker-tmp/
+StrykerOutput/
+.mutmut-cache
+build/reports/pitest/
+gremlins-report.json
+infection-report.json
+infection*.log
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# <<< garde-fou managed <<<

@@ -1,0 +1,16 @@
+[Unit]
+Description=Apply GlobalTheme Material Design 3 Expressive VT Color Palette
+DefaultDependencies=no
+After=systemd-vconsole-setup.service
+Before=getty.target
+ConditionPathExists=/etc/vconsole.rgb
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/setvtrgb /etc/vconsole.rgb
+StandardInput=tty
+TTYPath=/dev/tty1
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

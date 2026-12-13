@@ -1,0 +1,11 @@
+post_install() {
+    echo ":: [globaltheme] Material Design 3 Expressive system theme manager installed."
+    echo ":: Run 'globaltheme status' or 'globaltheme tui' as your user to configure and sync."
+    if [[ -f /etc/vconsole.rgb ]] && command -v setvtrgb >/dev/null 2>&1; then
+        setvtrgb /etc/vconsole.rgb 2>/dev/null || true
+    fi
+}
+
+post_upgrade() {
+    post_install
+}
